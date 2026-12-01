@@ -1,0 +1,10 @@
+id,role,type,description,size/ratio,style line ref,source
+cover,splash and menu,image,three apprentice crew characters,941x1672,F1,generated native imagegen after Higgsfield credit failure
+lab,play background,image,biotechnology laboratory,940x1672,F1,generated native imagegen after Higgsfield credit failure
+icons,interface,vector,authored interface symbols,24x24,F1,authored
+instruments,interactive game pieces,vector,glass probes metal gears delivery cases,variable,F1,authored
+music,menu and game,audio,original 134 BPM electro breakbeat with adaptive FX,128 bars / 229s,F1,authored
+launch,social cover,image,crew and manually typeset title,1200x800,F1,derived cover
+catalog,game library,vector,fifteen instrument previews with real progress,2:1,F1,authored
+new-instruments,eleven new interactive boards,vector,precision vessels microscope rotor pipework control panels caliper warehouse and inspection,variable,F1,authored
+expansion25,ten additional game boards and previews,vector,pairs laser packing code sequences routing robot waveform conveyor network,portrait,F1,authored

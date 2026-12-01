@@ -1,0 +1,59 @@
+import {board25,animate25,preview25} from './expansion.js?v=5';
+import {G,X} from './catalog.js?v=5';
+const digits=n=>String(n).padStart(2,'0'),button=(text,type,extra='')=>'<button class="control" data-action="'+type+'" '+extra+'>'+text+'</button>';
+const svg=(inner,view='0 0 240 160')=>'<svg viewBox="'+view+'" aria-hidden="true">'+inner+'</svg>';
+const metal='<defs><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d2e3e9"/><stop offset=".45" stop-color="#789cab"/><stop offset=".52" stop-color="#b9ced6"/><stop offset="1" stop-color="#436779"/></linearGradient></defs>';
+function cellShape(code){const shape=Math.floor(code/3),core=code%3;return svg('<g transform="translate(30,30)">'+(shape===0?'<ellipse rx="22" ry="18"/>':shape===1?'<rect x="-19" y="-19" width="38" height="38" rx="9"/>':shape===2?'<path d="M0-23 23 15-23 15Z"/>':'<path d="M-21 0C-25-24 2-25 8-13C32-14 29 19 12 19C-1 31-23 19-21 0Z"/>')+Array.from({length:core+1},(_,i)=>'<circle cx="'+((i-core/2)*10)+'" cy="0" r="3" class="nucleus"/>').join('')+'</g>','0 0 60 60');}
+function pipe(mask){return svg('<path class="pipe-shadow" d="'+[1,2,4,8].filter(b=>mask&b).map(b=>'M30 30L'+({1:'30 0',2:'60 30',4:'30 60',8:'0 30'}[b])).join(' ')+'"/><path class="pipe-line" d="'+[1,2,4,8].filter(b=>mask&b).map(b=>'M30 30L'+({1:'30 0',2:'60 30',4:'30 60',8:'0 30'}[b])).join(' ')+'"/><circle cx="30" cy="30" r="8" fill="#9ec3c9"/>','0 0 60 60');}
+function part(defect){return svg(metal+'<path d="'+(defect===3?'M30 30H91L104 43 118 30H210V125H30Z':'M30 30H210V125H30Z')+'" fill="url(#steel)" stroke="#e5f2f5" stroke-width="2"/><path d="M30 125H210V135H30Z" fill="#2b4b5e"/>'+[[55,55],[185,55],[55,102],[185,102]].map(([x,y],i)=>defect===2&&i===3?'':'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#102534" stroke="#b9d4dd" stroke-width="3"/>').join('')+'<rect x="88" y="60" width="64" height="35" rx="10" fill="#234353" stroke="#d5e6e9" stroke-width="3"/>'+(defect===1?'<path d="m140 30-12 14 10 12-19 8 8 13" fill="none" stroke="#152a36" stroke-width="3"/>':'')+'<text x="120" y="118" text-anchor="middle" fill="#294c60" font-size="9" font-family="monospace">LC — 07</text>');}
+export function preview(id){
+ if(id>=15)return preview25(id);
+ const line='fill="none" stroke="#b1dce0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+ const drawings=[
+ '<path d="M78 35v74a16 16 0 0 0 32 0V35m20 0v74a16 16 0 0 0 32 0V35M72 35h44m8 0h44M80 82h28m24-20h28"/>',
+ '<rect x="45" y="45" width="40" height="60" rx="9"/><rect x="100" y="45" width="40" height="60" rx="9"/><rect x="155" y="45" width="40" height="60" rx="9"/>',
+ '<circle cx="105" cy="80" r="37"/><circle cx="105" cy="80" r="15"/><circle cx="165" cy="80" r="23"/><path d="M105 35v10m0 70v10M60 80h10m70 0h10"/>',
+ '<path d="m72 55 48-23 48 23v54l-48 23-48-23Zm0 0 48 23 48-23m-48 23v54"/>',
+ '<path d="M145 25v48l-22 28m11-69 22 11M77 62v63h50V88M84 102h35"/>',
+ '<circle cx="120" cy="80" r="49"/><ellipse cx="120" cy="80" rx="27" ry="21"/><circle cx="116" cy="79" r="4"/><circle cx="129" cy="79" r="4"/>',
+ '<circle cx="120" cy="80" r="49"/>'+[0,1,2,3,4,5].map(i=>'<circle cx="'+(120+34*Math.cos(i*Math.PI/3))+'" cy="'+(80+34*Math.sin(i*Math.PI/3))+'" r="8"/>').join(''),
+ '<path d="M50 45h70v70h70M120 45v-15m0 85H75"/>',
+ '<rect x="68" y="30" width="104" height="100" rx="12"/><path d="M85 55h70M85 80h70M85 105h70m-45-65v80m25-80v80"/>',
+ '<path d="M70 110a55 55 0 1 1 100 0M120 80l27-27"/><circle cx="120" cy="80" r="8"/>',
+ '<path d="M55 72h135M75 45v66h35m-20-39v39M160 50v61h-22M105 60v12m13-12v12m13-12v12m13-12v12"/>',
+ '<path d="M60 40h120v80H60Zm40 0v40H60m80 0h40m-80 0v40"/><circle cx="80" cy="100" r="7"/>',
+ '<rect x="65" y="42" width="110" height="76" rx="10"/><circle cx="85" cy="62" r="5"/><circle cx="155" cy="98" r="5"/><path d="m108 85 12 12 24-30"/>',
+ '<path d="M75 30v100m45-100v100m45-100v100M55 112h130"/><rect x="65" y="53" width="20" height="10" rx="4"/><rect x="110" y="81" width="20" height="10" rx="4"/><rect x="155" y="37" width="20" height="10" rx="4"/>',
+ '<path d="M95 25h50m-40 0v35l-35 57q-5 15 10 15h80q15 0 10-15l-35-57V25M89 101h62"/><circle cx="110" cy="113" r="4"/><circle cx="130" cy="88" r="3"/>'
+ ];return svg('<g '+line+'>'+drawings[id]+'</g>');
+}
+export function extraBoard(s){
+ if(s.station>=15)return board25(s);
+ const g=s.station,w=s.work,t=s.task,p=s.progress;
+ const head=(value)=>'<div class="instrument-label"><span>'+G[g].tag+'</span><b>'+value+'</b></div>';
+ const progress='<div class="mini-progress">'+digits(Math.min(p+1,t.needed))+' / '+digits(t.needed)+'</div>';
+ if(g===4)return head('PROBE '+(p+1)+' / 3')+'<div class="dose-scene"><div class="pipette-art"></div><div class="vessel"><div class="liquid" id="liquid"></div><div class="dose-target" style="bottom:'+(t.targets[p]-5)+'%;height:10%"></div><div class="vessel-marks"></div></div><div class="dose-read"><small>SOLL</small><strong>'+t.targets[p]+'</strong><small>± 5 EINHEITEN</small><b id="fill-value">0</b><small>FÜLLMENGE</small></div></div><button class="button primary hold-control" data-pour>HALTEN ZUM DOSIEREN</button>';
+ if(g===5)return head('ZELLE '+(p+1)+' / 3')+'<div class="specimen-reference"><span>FINDE DIESES MUSTER</span><div class="cell">'+cellShape(t.find)+'</div></div><div class="cell-grid">'+t.cells.map((c,i)=>'<button class="cell" data-action="cell" data-cell="'+i+'" aria-label="Zelle '+(i+1)+'">'+cellShape(c)+'</button>').join('')+'</div>';
+ if(g===6)return head('ROTOR AUSWUCHTEN')+'<div class="rotor"><div class="rotor-core">LC<span>3000</span></div>'+w.weights.map((v,i)=>'<button class="rotor-slot '+(i<3?'fixed':'')+' '+(v?'loaded':'')+'" style="--angle:'+(i*60-90)+'deg" data-action="rotor" data-slot="'+i+'" '+(i<3||v?'disabled':'')+' aria-label="Rotorplatz '+(i+1)+'"><span>'+(v?v+' g':'+')+'</span></button>').join('')+'</div><div class="weight-select">'+[1,2,3].map(v=>'<button class="control '+(w.selected===v?'chosen':'')+'" data-action="weight" data-weight="'+v+'">'+v+' g</button>').join('')+'</div>';
+ if(g===7)return head('EINGANG OBEN LINKS')+'<div class="pipe-board"><span class="port in">IN</span><div class="nine-grid">'+w.pipes.map((m,i)=>'<button class="pipe-tile" data-action="pipe" data-cell="'+i+'" aria-label="Rohr '+(i+1)+' drehen">'+pipe(m)+'</button>').join('')+'</div><span class="port out">OUT</span></div>';
+ if(g===8)return head(w.bits.filter(Boolean).length+' / 9 AKTIV')+'<div class="nine-grid switch-grid">'+w.bits.map((v,i)=>'<button class="circuit '+(v?'on':'')+'" aria-pressed="'+!!v+'" data-action="switch" data-cell="'+i+'" aria-label="Schalter '+(i+1)+'"><i></i><span>'+digits(i+1)+'</span></button>').join('')+'</div>'+button('ZURÜCKSETZEN','resetPuzzle');
+ if(g===9)return head('DRUCK 42–58 · INSGESAMT 3 SEKUNDEN')+'<div class="pressure-dial">'+svg('<path d="M44 123a87 87 0 1 1 152 0" fill="none" stroke="#486777" stroke-width="14"/><path d="M102 37a87 87 0 0 1 36 0" fill="none" stroke="#9debd4" stroke-width="15"/><g id="pressure-needle"><path d="M120 110V43" stroke="#ffb475" stroke-width="4"/><circle cx="120" cy="110" r="9" fill="#d8e8e9"/></g><text id="pressure-value" x="120" y="150" text-anchor="middle" fill="white" font-size="25" font-family="monospace">30</text>')+'</div><div class="stability"><i id="stable-bar"></i><span id="stable-label">0.0 / 3.0 s</span></div><div class="control-row">'+button(X.vent,'pressure','data-dir="-1"')+button(X.pump,'pressure','data-dir="1"')+'</div>';
+ if(g===10)return head('MESSUNG '+(p+1)+' / 3')+'<div class="caliper-target">SOLL <b>'+(t.measures[p]/10).toFixed(1)+' mm</b></div><div class="caliper-art"><div class="caliper-ruler"></div><div class="caliper-jaw fixed-jaw"></div><div id="caliper-jaw" class="caliper-jaw moving-jaw"></div><output id="measure-value">'+(w.measure/10).toFixed(1)+' mm</output></div><input id="measure" class="measure-input" aria-label="Messschieber in Zehntelmillimetern" type="range" min="100" max="450" step="1" value="'+w.measure+'"><div class="control-row">'+button('− 0.1','nudge','data-dir="-1"')+button('+ 0.1','nudge','data-dir="1"')+'</div>'+button('MASS BESTÄTIGEN','calibrate');
+ if(g===11)return head(w.collected.length+' / 2 PAKETE')+'<div class="warehouse">'+Array.from({length:25},(_,i)=>'<div class="warehouse-cell '+(t.walls.includes(i)?'rack':'')+'">'+(w.pos===i?'<span class="forklift"></span>':t.pickups.includes(i)&&!w.collected.includes(i)?'<span class="box-item"></span>':i===24?'<b>ZIEL</b>':'')+'</div>').join('')+'</div><div class="dpad"><button data-action="move" data-dir="0" aria-label="Nach oben">▲</button><button data-action="move" data-dir="3" aria-label="Nach links">◀</button><button data-action="move" data-dir="2" aria-label="Nach unten">▼</button><button data-action="move" data-dir="1" aria-label="Nach rechts">▶</button></div>';
+ if(g===12)return head('BAUTEIL '+(p+1)+' / 6')+'<div class="inspection">'+part(t.parts[p])+'<span>4 BOHRUNGEN · GLATTE KANTEN · KEINE RISSE</span></div><div class="control-row">'+button(X.reject,'inspect','data-reject="true"')+button(X.accept,'inspect','data-reject="false"')+'</div>';
+ if(g===13)return head('6 IMPULSE IN FOLGE')+'<div class="rhythm-track"><div class="hit-line"></div>'+t.notes.map((lane,i)=>'<i class="rhythm-note" id="note-'+i+'" style="left:calc('+(lane*33.333)+'% + 8%)"></i>').join('')+'</div><div class="rhythm-controls">'+[0,1,2].map(i=>button(['LINKS','MITTE','RECHTS'][i],'rhythm','data-lane="'+i+'" aria-label="Spur '+(i+1)+'"')).join('')+'</div>'+progress;
+ if(g===14){const [a,b,c]=w.doses;return head('BEIDE ZIELWERTE TREFFEN')+'<div class="formula-goals"><div><small>X · SOLL '+t.goals[0]+'</small><b class="'+(2*a+c===t.goals[0]?'exact':'')+'">'+(2*a+c)+'</b></div><div><small>Y · SOLL '+t.goals[1]+'</small><b class="'+(3*b+c===t.goals[1]?'exact':'')+'">'+(3*b+c)+'</b></div></div><div class="reagents">'+w.doses.map((v,i)=>'<div class="reagent"><b>'+['A','B','C'][i]+'</b><small>'+['X +2','Y +3','X +1 · Y +1'][i]+'</small><button data-action="dose" data-reagent="'+i+'" data-dir="1" aria-label="'+['A','B','C'][i]+' hinzufügen">+</button><strong>'+v+'</strong><button data-action="dose" data-reagent="'+i+'" data-dir="-1" aria-label="'+['A','B','C'][i]+' entfernen" '+(!v?'disabled':'')+'>−</button></div>').join('')+'</div>'+button(X.mix,'mix');}
+ return '';
+}
+export function animateExtra(s,age){
+ if(s.station>=15){animate25(s,age);return;}
+ const el=id=>document.getElementById(id),w=s.work,g=s.station;
+ if(g===4){const fill=Math.min(100,w.fill+(w.holding?Math.max(0,age-s.age)*.04:0));if(el('liquid'))el('liquid').style.height=fill+'%';if(el('fill-value'))el('fill-value').textContent=Math.round(fill);const b=document.querySelector('[data-pour]');if(b){b.classList.toggle('holding',w.holding);b.textContent=w.holding?'LOS LASSEN':'HALTEN ZUM DOSIEREN';}}
+ if(g===9){if(el('pressure-needle'))el('pressure-needle').style.transform='rotate('+((w.pressure-50)*2.4)+'deg)';if(el('pressure-value'))el('pressure-value').textContent=Math.round(w.pressure);if(el('stable-bar'))el('stable-bar').style.width=(w.stable/30)+'%';if(el('stable-label'))el('stable-label').textContent=(w.stable/1000).toFixed(1)+' / 3.0 s';}
+ if(g===10){if(el('measure-value'))el('measure-value').textContent=(w.measure/10).toFixed(1)+' mm';if(el('caliper-jaw'))el('caliper-jaw').style.left=(18+(w.measure-100)/350*65)+'%';}
+ if(g===13){s.task.times.forEach((t,i)=>{const note=el('note-'+i);if(note){const offset=(age-(t-1700))/1700*100;note.hidden=i<s.progress||offset<0||offset>118;note.style.top='calc('+offset+'% - 22px)';}});}
+}
+export function actionFrom(el,s){
+ const a={type:el.dataset.action};for(const k of ['cell','weight','slot','dir','lane','reagent','choice','node','command','knob','edge'])if(k in el.dataset)a[k]=Number(el.dataset[k]);if('reject'in el.dataset)a.reject=el.dataset.reject==='true';
+ if(a.type==='nudge')return {type:'measure',value:Math.max(100,Math.min(450,s.work.measure+a.dir))};return a;
+}
