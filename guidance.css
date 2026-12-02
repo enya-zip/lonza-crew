@@ -1,0 +1,86 @@
+
+/* Task-first instructions, real practice and touch guidance. */
+.menu-help{display:block;width:100%;background:none;color:#d2e7ed;text-decoration:underline;text-underline-offset:4px;min-height:42px;font-size:14px;margin-top:10px}
+.menu-actions{margin-top:5px}
+#screen.game-screen{padding:14px 18px max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.game-screen .hud{grid-template-columns:1fr auto auto 44px;gap:8px;flex-shrink:0}
+.help-button{min-height:44px;min-width:78px;border:1px solid #7795a7;border-radius:12px;background:#17394c;font-size:13px;font-weight:700;padding:9px}
+.game-screen .scorebox b{font-size:26px}.game-screen .timer{padding:5px 10px;min-width:64px}.game-screen .timer b{font-size:21px}
+.game-screen .task-heading{margin:14px 0 12px;flex-shrink:0}
+.game-screen .task-heading h2{font-size:27px;line-height:1.12;max-width:none}
+.game-screen .task-heading .eyebrow{font-size:10px;letter-spacing:1.3px}
+.game-screen .missionlabel{margin-top:8px;flex-wrap:wrap}
+.practice-exit{min-height:32px;background:none;color:#d5eeed;font-size:12px;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.coach-panel{background:#f0f7f4;border-left:4px solid #80d5c7;border-radius:12px;padding:12px 13px;color:#153a48;flex-shrink:0;position:relative;z-index:2}
+.coach-caption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:10px;line-height:1.3;letter-spacing:.6px;font-weight:800;color:#346273}
+.coach-caption b{font-size:11px;letter-spacing:0;text-align:right}
+#coach-cue{font-size:16px;font-weight:700;line-height:1.38;margin:7px 0 0}
+.coach-feedback{font-size:13px;line-height:1.4;padding-top:8px;margin:8px 0 0;border-top:1px solid #bdcfc8}
+.coach-feedback.bad{color:#913a23}.coach-feedback.good{color:#175749}
+.coach-feedback[hidden]{display:none}
+.game-screen .gameplay{flex:1 0 auto;justify-content:center;padding-top:12px}
+.game-screen .task-deadline{font-size:9px;margin-bottom:9px;flex-shrink:0}
+.game-screen .taskboard{margin:0 0 6px;padding:15px 13px}
+.game-screen .control{font-size:11px;min-height:46px}
+.game-screen .command-buttons .control{font-size:10px;padding-inline:5px}
+.game-screen .rhythm-controls .control{font-size:12px}
+.game-screen .instrument-label{font-size:10px;line-height:1.3}
+.game-screen .instrument-label b{font-size:10px}
+.game-screen .inspection span,.game-screen .reagent small,.game-screen .wave-knobs small{font-size:9px}
+.game-screen .code-history .code-legend{font-size:9px;line-height:1.4}
+.game-screen .puzzle-caption{font-size:12px}
+.game-screen .clear-banner{position:relative;inset:auto;min-height:240px;padding:16px 10px;background:none;backdrop-filter:none;border-radius:0;gap:0}
+.clear-banner p{font-size:15px;text-align:center;line-height:1.45;margin:13px 0;color:#d5e8ec;max-width:340px}
+.game-screen .clear-banner strong{max-width:100%;font-size:22px}
+.game-screen .clear-banner span{font-size:23px}
+.game-screen .clear-banner .button{width:100%;margin-top:15px;font-size:12px;min-height:48px}
+.game-screen .clear-banner small{font-size:12px;letter-spacing:0;text-align:center;line-height:1.4;margin-top:12px}
+#modal:has(.guide-card){padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:#061a2dea;backdrop-filter:blur(9px)}
+.modal-card.guide-card{display:flex;flex-direction:column;max-height:100%;padding:22px 20px 14px;overflow:hidden;background:#15374b;border:1px solid #6f8f9f;border-radius:23px}
+.guide-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 3px 4px;scrollbar-width:thin}
+.guide-kicker{font-size:10px!important;font-weight:800;letter-spacing:1.3px;color:#a7e7da!important;margin:0 0 9px!important}
+.guide-card h2{font-family:Display,Arial,sans-serif;font-size:28px;line-height:1.1;margin:0 0 13px;letter-spacing:-.5px}
+.guide-card .modal-head{margin-bottom:9px}.guide-card .modal-head h2{margin:0;font-size:25px}
+.guide-card p.guide-goal{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 18px;color:#fff}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.guide-steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.guide-steps li>span{width:26px;height:26px;border-radius:50%;background:#b8e5dc;color:#173c48;display:grid;place-items:center;font-weight:800;font-size:13px;line-height:1}
+.guide-steps p{margin:0!important;font-size:15px!important;line-height:1.44!important;color:#e3eef1!important}
+.guide-card p.guide-detail{font-size:12px;line-height:1.4;color:#b8d0da;margin:14px 0 0}
+.guide-card p.guide-note{background:#234f51;color:#c9f4e6;border-radius:9px;padding:10px;font-size:14px;line-height:1.35;margin:13px 0 0}
+.guide-actions{flex-shrink:0;padding:11px 3px 0;border-top:1px solid #86a1ae40;margin-top:14px}
+.guide-actions .guide-safety{font-size:12px!important;text-align:center;line-height:1.4!important;margin:0 0 8px!important;color:#b6d5df!important}
+.guide-actions .button{width:100%;min-height:48px;margin-top:10px;font-size:13px;padding:11px 9px;border-radius:12px;flex-shrink:0}
+.guide-exit{display:block;min-height:38px;background:none;width:100%;color:#bdd3dd;font-size:12px;margin-top:6px}
+.guide-card .primary{box-shadow:0 3px 0 #ad4b2b}
+.overview-steps{padding-left:22px;color:#dce9ed;display:grid;gap:12px;font-size:15px;line-height:1.45}
+.result-explanation{font-size:14px;line-height:1.4;color:#ffd2b6;margin:12px 0}
+.result-screen:has(.result-explanation){overflow:auto}.result-screen:has(.result-explanation) .spacer{min-height:15px}
+.coach-target{outline:3px solid #ffe1a6!important;outline-offset:4px;position:relative}
+#coach-finger{position:absolute;width:38px;height:50px;margin-left:-15px;margin-top:-5px;z-index:26;pointer-events:none;filter:drop-shadow(0 2px 3px #001a28b3)}
+#coach-finger[hidden]{display:none}
+#coach-finger svg{position:relative;width:38px;height:50px;animation:coach-tap 1.6s ease-in-out infinite;transform-origin:16px 8px}
+#coach-finger>span{position:absolute;left:3px;top:-7px;width:26px;height:26px;border:2px solid #ffe9b9;border-radius:50%;animation:coach-ring 1.6s ease-out infinite;background:#ffe9b930}
+@keyframes coach-tap{0%,70%,100%{transform:translateY(0) scale(1)}25%,45%{transform:translateY(4px) scale(.92)}}
+@keyframes coach-ring{0%,20%{transform:scale(.5);opacity:0}35%{opacity:1}80%,100%{transform:scale(1.6);opacity:0}}
+#toast{white-space:normal;max-width:calc(100% - 32px);width:max-content;text-align:center;font-size:14px;line-height:1.4}
+.large-text #coach-cue{font-size:18px}.large-text .guide-steps p{font-size:17px!important}
+@media(max-height:740px){
+ .game-screen .task-heading{margin-top:10px;margin-bottom:10px}.game-screen .task-heading h2{font-size:24px}
+ .coach-panel{padding:10px 11px}#coach-cue{font-size:15px;margin-top:5px}
+ .game-screen .gameplay{padding-top:9px;justify-content:flex-start}
+ .guide-card h2{font-size:25px;margin-bottom:10px}.guide-card p.guide-goal{font-size:17px;margin-bottom:13px}
+ .guide-steps{gap:9px}.guide-steps p{font-size:14px!important;line-height:1.4!important}
+ .guide-actions{padding-top:9px;margin-top:10px}.guide-card p.guide-detail{margin-top:10px}
+}
+@media(max-height:610px){
+ #screen.game-screen{padding:10px 13px}.game-screen .hud{gap:5px}.help-button{font-size:12px;min-width:70px}
+ .game-screen .scorebox b{font-size:22px}.game-screen .task-heading h2{font-size:22px}
+ .game-screen .task-heading{margin-bottom:8px}.game-screen .task-heading .eyebrow{font-size:9px}
+ .game-screen .missionlabel{margin-top:6px}.game-screen .gameplay{padding-top:8px}
+ .game-screen .taskboard{padding:12px 10px}.game-screen .control{min-height:44px}
+ .modal-card.guide-card{padding:17px 15px 10px}.guide-steps p{font-size:14px!important}
+ .guide-actions .button{min-height:44px;font-size:12px;margin-top:9px}
+ .guide-exit{min-height:32px;margin-top:4px}.guide-card p.guide-goal{font-size:16px;margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){#coach-finger svg,#coach-finger>span{animation:none}}

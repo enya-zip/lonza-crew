@@ -1,0 +1,28 @@
+export const G=[
+{n:'Proben-Sprint',group:0,tag:'SORTIEREN',hint:'Wähle eine Probe und die Ablage mit demselben Symbol. Zwei Serien müssen stimmen.',level:'SCHWER'},
+{n:'Signalcode',group:1,tag:'GEDÄCHTNIS',hint:'Präge dir die Lichtfolge ein. Spiele sie nach, sobald JETZT DU erscheint.',level:'SCHWER'},
+{n:'Präzisions-Takt',group:2,tag:'TIMING',hint:'Setze die Zahnräder ein, wenn der Zeiger im schmalen Zielbereich steht.',level:'SCHWER'},
+{n:'Express-Logistik',group:3,tag:'REAKTION',hint:'Sortiere nach Symbol. Nach jeder Lieferung wechseln die Ziele.',level:'SCHWER'},
+{n:'Pipetten-Profi',group:0,tag:'DOSIEREN',hint:'Halte DOSIEREN gedrückt. Lass los, sobald die Füllmenge im markierten Bereich liegt. Drei Proben.',level:'PRÄZISION'},
+{n:'Mikro-Fokus',group:0,tag:'SUCHEN',hint:'Finde die Zelle, die exakt dem Muster oben entspricht. Achte auf Form und Kern.',level:'FOKUS'},
+{n:'Rotor-Balance',group:0,tag:'GEWICHTE',hint:'Wähle ein Gewicht und einen freien Platz. Gegenüber müssen dieselben Gewichte liegen.',level:'TAKTIK'},
+{n:'Flow-Connect',group:2,tag:'ROHRE',hint:'Drehe die Rohre durch Tippen. Verbinde den Eingang links oben mit dem Ausgang rechts unten.',level:'KNOBELN'},
+{n:'Schaltzentrale',group:1,tag:'LOGIK',hint:'Ein Schalter ändert sich selbst und seine direkten Nachbarn. Schalte alle neun Felder ein.',level:'KNOBELN'},
+{n:'Druckpunkt',group:1,tag:'REGELN',hint:'Regle mit PUMPE und VENTIL. Halte den Druck insgesamt drei Sekunden im grünen Bereich.',level:'SCHWER'},
+{n:'Massarbeit',group:2,tag:'MESSEN',hint:'Stelle den Messschieber exakt auf das Sollmass. Toleranz: 0.3 mm. Bestätige drei Messungen.',level:'PRÄZISION'},
+{n:'Lager-Lauf',group:3,tag:'ROUTE',hint:'Sammle beide Pakete und erreiche ZIEL. Regale sperren den Weg. Steuere mit den Richtungstasten.',level:'TAKTIK'},
+{n:'Qualitäts-Check',group:2,tag:'PRÜFEN',hint:'Prüfe die Bauteile: Riss, fehlende Bohrung oder beschädigte Kante? Sortiere fehlerhafte Teile aus.',level:'FOKUS'},
+{n:'Reaktor-Rhythmus',group:1,tag:'RHYTHMUS',hint:'Tippe die passende Spur, sobald ein Impuls die helle Linie erreicht. Sechs saubere Treffer.',level:'EXPERT'},
+{n:'Formel-Mix',group:0,tag:'KOMBINATION',hint:'Mische die drei Bausteine so, dass beide Zielwerte exakt stimmen. Plus und Minus ändern die Menge.',level:'KNOBELN'},
+{"n": "Proben-Paare", "group": 0, "tag": "MERKEN", "hint": "Decke zwei Proben auf. Finde alle sechs Paare. Falsche Paare drehen sich wieder um.", "level": "GEDÄCHTNIS"},
+{"n": "Laser-Labor", "group": 0, "tag": "SPIEGEL", "hint": "Drehe die fünf Spiegel. Lenke den Laser vom Eingang oben links zum Sensor unten rechts. Prüfe deinen Strahl.", "level": "KNOBELN"},
+{"n": "Paletten-Puzzle", "group": 3, "tag": "PACKEN", "hint": "Fülle alle freien Plätze mit Zweier-Paketen. Wähle quer oder hoch und tippe auf das Startfeld. Rückgängig hilft bei Sackgassen.", "level": "TAKTIK"},
+{"n": "Codeknacker", "group": 1, "tag": "ENTZIFFERN", "hint": "Knacke den dreistelligen Code aus 0 bis 3. Tippen dreht eine Ziffer weiter. Nach jedem Versuch zeigen die Hinweise, was stimmt.", "level": "KNOBELN"},
+{"n": "Prozess-Reihe", "group": 1, "tag": "MUSTER", "hint": "Erkenne das Zahlenmuster und ergänze die Lücke. Drei Reihen, drei richtige Antworten.", "level": "FOKUS"},
+{"n": "Leitungszug", "group": 2, "tag": "WEGE", "hint": "Starte bei 1 und zeichne jede Leitung genau einmal nach. Tippe auf den nächsten Knoten. Du musst bei 2 enden.", "level": "TAKTIK"},
+{"n": "Roboter-Regie", "group": 1, "tag": "PROGRAMMIEREN", "hint": "Plane den Weg des Roboters: VOR, LINKS und RECHTS. Sammle das Paket und erreiche ZIEL. Dann Programm starten.", "level": "EXPERT"},
+{"n": "Wellen-Abgleich", "group": 0, "tag": "KALIBRIEREN", "hint": "Passe Frequenz, Stärke und Phase an, bis die orange Welle genau auf der türkisfarbenen Vorlage liegt.", "level": "PRÄZISION"},
+{"n": "Förderband-Fang", "group": 3, "tag": "ARCADE", "hint": "Wähle die passende Spur und fange sechs helle Kisten. Weiche den roten Sperrgut-Kisten aus. Ein Fehler startet die Folge neu.", "level": "SCHWER"},
+{"n": "Energie-Netz", "group": 2, "tag": "VERNETZEN", "hint": "Verbinde alle sechs Stationen mit möglichst wenig Kabel. Tippe auf die Leitungskosten. Halte das angezeigte Budget ein.", "level": "KNOBELN"}
+];
+export const X={library:'25 MINIGAMES',all:'ALLE',play:'SPIELEN',practice:'FREI TRAINIEREN',detail:'Deine Aufgabe',zero:'Noch nicht abgeschlossen',won:'Erfolgreich gespielt',back:'SPIELAUSWAHL',dosage:'DOSIEREN',target:'SOLL',actual:'IST',check:'PRÜFEN',pump:'PUMPE +',vent:'VENTIL −',accept:'FREIGEBEN',reject:'AUSSORTIEREN',mix:'MISCHUNG PRÜFEN',reset:'ZURÜCKSETZEN'};
